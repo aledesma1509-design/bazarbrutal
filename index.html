@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Estudio de Marca · Asta Bazar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Jost:wght@300..700&family=Playfair+Display:ital,wght@0,400..800;1,400..600&family=Mulish:wght@300..700&family=Cormorant+Garamond:ital,wght@0,400..700;1,400..600&family=Outfit:wght@300..600&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300..700&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#1b1417;--bg2:#241a1d;--surface:#2a1f23;--surface2:#322429;--ink:#f3ece6;--muted:#b39c92;--faint:#7d6b65;--gold:#c9a24e;--gold-soft:#e0c585;--line:rgba(201,162,78,.18);--line2:rgba(243,236,230,.08);--display:'Fraunces',serif;--body:'Jost',sans-serif;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;background-image:radial-gradient(120% 90% at 88% -10%,#3a2a2f 0,transparent 55%),radial-gradient(90% 70% at -10% 110%,#241a23 0,transparent 50%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.035;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:1340px;margin:0 auto;padding:clamp(18px,3.4vw,40px) clamp(16px,3.4vw,44px)}
+header{margin-bottom:22px}
+.eyebrow{font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);font-weight:600;display:flex;align-items:center;gap:.6em}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--gold);opacity:.6}
+h1.title{font-family:var(--display);font-weight:300;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.04;letter-spacing:-.02em;margin:.12em 0 .14em}
+h1.title em{font-style:italic;color:var(--gold-soft)}
+.lead{color:var(--muted);max-width:64ch;font-size:.98rem}.lead b{color:var(--ink);font-weight:500}
+.topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:18px}
+.progress{display:flex;align-items:center;gap:13px;min-width:230px}
+.bar{flex:1;height:3px;background:var(--line2);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.progress span{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:18px 0 6px;border-bottom:1px solid var(--line2)}
+.tab{font-family:var(--body);background:none;border:none;color:var(--muted);cursor:pointer;font-size:.88rem;padding:10px 13px 12px;border-bottom:2px solid transparent;display:flex;align-items:center;gap:8px;transition:.2s;position:relative;top:1px}
+.tab:hover{color:var(--ink)}.tab.active{color:var(--gold-soft);border-bottom-color:var(--gold)}
+.tab .tn{font-family:var(--display);font-style:italic;font-size:.8rem;width:21px;height:21px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;flex:none}
+.tab.active .tn{background:var(--gold);color:#231a1d;border-color:var(--gold)}
+.tab .pct{font-size:.6rem;color:var(--faint)}
+.layout{display:grid;grid-template-columns:1fr 400px;gap:clamp(22px,2.6vw,40px);align-items:start;margin-top:26px}
+@media(max-width:1040px){.layout{grid-template-columns:1fr}.board-wrap{order:-1}}
+.sec-intro{color:var(--muted);font-size:.96rem;margin-bottom:8px;max-width:66ch}.sec-intro b{color:var(--ink);font-weight:500}
+.mod{padding:22px 0;border-top:1px solid var(--line2)}.mod:first-child{border-top:none;padding-top:8px}
+.mod-h{display:flex;gap:11px;align-items:baseline;margin-bottom:13px}
+.mdone{width:8px;height:8px;border-radius:50%;background:var(--line);flex:none;margin-top:9px;transition:.25s}.mdone.on{background:var(--gold);box-shadow:0 0 0 3px rgba(201,162,78,.16)}
+.mod h3{font-family:var(--display);font-weight:400;font-size:1.2rem;letter-spacing:-.01em}.mod .hint{color:var(--muted);font-size:.86rem;margin-top:2px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:10px;margin-left:19px}@media(max-width:520px){.opts{grid-template-columns:1fr 1fr;margin-left:0}}
+.opt{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line2);color:var(--ink);padding:12px 13px;border-radius:11px;cursor:pointer;transition:transform .16s,border-color .2s,background .2s,box-shadow .25s;font-family:inherit}
+.opt:hover{transform:translateY(-2px);border-color:var(--line);background:var(--surface2)}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:linear-gradient(180deg,var(--surface2),var(--surface));box-shadow:0 0 0 1px var(--gold),0 12px 28px -16px rgba(201,162,78,.55)}
+.opt .ol{font-weight:500;font-size:.94rem;display:flex;align-items:center;gap:7px;flex-wrap:wrap}.opt .od{color:var(--muted);font-size:.77rem;margin-top:3px;line-height:1.4}
+.opt .tick{position:absolute;top:10px;right:10px;width:15px;height:15px;border-radius:50%;border:1px solid var(--faint);transition:.2s}
+.opt[aria-pressed="true"] .tick{background:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 3px var(--surface)}
+.sug{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:1px 6px;border-radius:99px;font-weight:600}
+.swatches{display:flex;gap:5px;margin-top:9px}.swatches i{width:16px;height:16px;border-radius:5px;border:1px solid rgba(255,255,255,.12)}
+.fontprev{margin-top:7px;font-size:1rem}
+.palpick{display:flex;gap:12px;margin-top:11px;flex-wrap:wrap}
+.palpick label{font-size:.68rem;color:var(--muted);display:flex;flex-direction:column;gap:4px;align-items:center}
+.palpick input[type=color]{width:42px;height:30px;border:1px solid var(--line2);background:none;cursor:pointer;border-radius:7px;padding:0}
+.ti{margin-top:9px}.de{margin-top:7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-left:19px}@media(max-width:520px){.chips{margin-left:0}}
+.chip{font-family:inherit;background:var(--surface);border:1px solid var(--line2);color:var(--muted);padding:8px 14px;border-radius:99px;cursor:pointer;font-size:.86rem;transition:.18s}
+.chip:hover{border-color:var(--line);color:var(--ink)}.chip.on{background:var(--gold);border-color:var(--gold);color:#231a1d;font-weight:600}.chip.add{border-style:dashed;color:var(--gold-soft)}
+.minihelp{margin-left:19px;font-size:.74rem;color:var(--faint);margin-top:8px}
+.sliders{margin-left:19px;display:flex;flex-direction:column;gap:18px}@media(max-width:520px){.sliders{margin-left:0}}
+.slider .sl-top{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;margin-bottom:6px}
+.slider .sl-top .lf{color:var(--ink);font-weight:500}.slider .sl-top .rt{color:var(--muted)}
+.slider .slv{color:var(--gold-soft);font-weight:600;font-variant-numeric:tabular-nums;font-size:.82rem}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--line2));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--gold-soft);border:3px solid #2a1f23;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--gold-soft);border:3px solid #2a1f23;cursor:pointer}
+.field{margin-left:19px}@media(max-width:520px){.field{margin-left:0}}
+textarea,input[type=text],.cfield input{width:100%;background:#181113;border:1px solid var(--line2);color:var(--ink);border-radius:10px;padding:11px 13px;font-family:var(--body);font-size:.92rem;line-height:1.5;resize:vertical}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--gold)}
+.starters{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.starter{font-size:.76rem;color:var(--gold-soft);background:none;border:1px dashed var(--line);border-radius:99px;padding:5px 11px;cursor:pointer;font-family:inherit}.starter:hover{background:var(--surface2)}
+.compose{margin-left:19px}
+.csentence{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:13px 15px;font-family:var(--display);font-size:1.02rem;line-height:1.5;margin-bottom:13px;color:var(--ink)}.csentence b{color:var(--gold-soft);font-style:italic;font-weight:500}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.cgrid{grid-template-columns:1fr}}
+.cfield label{display:block;font-size:.74rem;color:var(--muted);margin-bottom:4px}
+.mapwrap{margin-left:19px}@media(max-width:520px){.mapwrap{margin-left:0}}
+.maplabels{display:flex;justify-content:space-between;font-size:.7rem;color:var(--gold-soft);margin:0 4px 4px;text-transform:uppercase;letter-spacing:.08em;max-width:560px}
+.mapbox{position:relative;width:100%;max-width:560px;aspect-ratio:1/.72;background:repeating-linear-gradient(0deg,transparent,transparent 24px,var(--line2) 24px,var(--line2) 25px),repeating-linear-gradient(90deg,transparent,transparent 24px,var(--line2) 24px,var(--line2) 25px),var(--surface);border:1px solid var(--line2);border-radius:12px;overflow:hidden;touch-action:none}
+.mapyl{position:absolute;left:50%;transform:translateX(-50%);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);opacity:.85;z-index:1;pointer-events:none;white-space:nowrap}
+.mapyl.top{top:6px}.mapyl.bot{bottom:6px}
+.mapbox::before,.mapbox::after{content:"";position:absolute;background:var(--line)}
+.mapbox::before{left:50%;top:0;bottom:0;width:1px}.mapbox::after{top:50%;left:0;right:0;height:1px}
+.mdot{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;cursor:grab;user-select:none;z-index:2}
+.mdot:active{cursor:grabbing}
+.mdot i{width:15px;height:15px;border-radius:50%;background:var(--muted);border:2px solid var(--bg);flex:none;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.mdot span{font-size:.74rem;color:var(--ink);white-space:nowrap;background:rgba(27,20,23,.7);padding:1px 6px;border-radius:6px}
+.mdot.us i{background:var(--gold);width:19px;height:19px}.mdot.us span{color:var(--gold-soft);font-weight:600}
+.namt{margin-left:19px;width:calc(100% - 19px);border-collapse:collapse;font-size:.86rem}@media(max-width:520px){.namt{margin-left:0;width:100%}}
+.namt th{font-weight:500;color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;padding:6px 5px;text-align:center;border-bottom:1px solid var(--line2)}
+.namt th:first-child{text-align:left}
+.namt td{padding:8px 5px;border-bottom:1px solid var(--line2);text-align:center}
+.namt td:first-child{text-align:left;font-weight:500}
+.namt tr.win td:first-child{color:var(--gold-soft)}.namt tr.win{background:linear-gradient(90deg,rgba(201,162,78,.08),transparent)}
+.pips{display:inline-flex;gap:3px;cursor:pointer}.pips i{width:11px;height:11px;border-radius:50%;border:1px solid var(--faint);transition:.15s}.pips i.on{background:var(--gold);border-color:var(--gold)}
+.namtot{font-family:var(--display);color:var(--gold-soft);font-size:1rem}
+.namx{cursor:pointer;color:var(--faint);font-size:1rem;border:none;background:none}.namx:hover{color:var(--ink)}
+.namadd{margin-left:19px;margin-top:10px}@media(max-width:520px){.namadd{margin-left:0}}
+.secnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line2)}
+.board-wrap{position:sticky;top:18px}
+.panel-label{font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-bottom:11px;display:flex;align-items:center;gap:8px}.panel-label::after{content:"";flex:1;height:1px;background:var(--line2)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(201,162,78,.18)}
+.board{--pbg:#241a1d;--ptext:#f1e9e3;--pacc:#c9a24e;--pmut:#b59c93;--pdisp:'Fraunces',serif;--pbody:'Jost',sans-serif;background:var(--pbg);color:var(--ptext);border-radius:var(--radius);border:1px solid rgba(255,255,255,.07);box-shadow:0 40px 80px -42px rgba(0,0,0,.7);overflow:hidden;transition:background .4s,color .4s}
+.bd-logo{display:flex;align-items:center;gap:11px;padding:18px 20px 6px}
+.mono{width:42px;height:42px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--pacc);color:var(--pbg);font-family:var(--pdisp);font-weight:600;font-size:1.4rem}
+.mono.badge{border-radius:50%;background:transparent;color:var(--pacc);border:1.5px solid var(--pacc);font-size:1rem}
+.bname{font-family:var(--pdisp);font-size:1.5rem;font-weight:500;line-height:1.05}
+.bname .by{display:block;font-family:var(--pbody);font-size:.55rem;letter-spacing:.32em;text-transform:uppercase;color:var(--pmut);margin-top:2px}
+.bd-claim{font-family:var(--pbody);color:var(--pmut);font-size:.9rem;padding:0 20px 14px}
+.bd-pos{font-family:var(--pdisp);font-style:italic;font-size:.95rem;padding:0 20px 14px;opacity:.92;line-height:1.4;border-bottom:1px solid color-mix(in srgb,var(--ptext) 12%,transparent)}
+.bd-sec{padding:13px 20px;border-bottom:1px solid color-mix(in srgb,var(--ptext) 10%,transparent)}
+.bd-sec h5{font-family:var(--pbody);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--pacc);margin-bottom:9px;font-weight:600}
+.pbars{display:flex;flex-direction:column;gap:7px}
+.pbar{display:grid;grid-template-columns:64px 1fr 64px 24px;align-items:center;gap:7px;font-family:var(--pbody);font-size:.64rem;color:var(--pmut)}
+.pbar .tk{height:4px;background:color-mix(in srgb,var(--ptext) 14%,transparent);border-radius:99px;position:relative}
+.pbar .tk i{position:absolute;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--pacc);transform:translateX(-50%)}.pbar .rt{text-align:right}
+.pbar .pv{text-align:right;color:var(--pacc);font-weight:600}
+.vchips{display:flex;flex-wrap:wrap;gap:6px}
+.vchips span{font-family:var(--pbody);font-size:.7rem;border:1px solid color-mix(in srgb,var(--pacc) 50%,transparent);color:var(--ptext);padding:3px 9px;border-radius:99px}
+.bd-foot{display:flex;align-items:center;gap:9px;padding:11px 20px;font-family:var(--pbody);font-size:.66rem;color:var(--pmut)}
+.bd-foot .sw{display:flex;gap:4px;margin-left:auto}.bd-foot .sw i{width:14px;height:14px;border-radius:4px;border:1px solid rgba(255,255,255,.18)}
+.voice{font-family:var(--pbody);font-style:italic;color:var(--pmut);font-size:.82rem;padding:0 20px 14px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.btn{font-family:var(--body);font-size:.8rem;font-weight:500;border-radius:10px;padding:9px 13px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);transition:.2s;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--gold);color:var(--gold-soft)}
+.btn.primary{background:var(--gold);color:#231a1d;border-color:var(--gold);font-weight:600}.btn.primary:hover{background:var(--gold-soft)}
+.btn.big{padding:12px 22px;font-size:.92rem}
+.pdfhint{font-size:.72rem;color:var(--faint);margin-top:8px;font-style:italic}
+.book{background:var(--surface);border:1px solid var(--line2);border-radius:var(--radius);padding:clamp(20px,3vw,34px)}
+.book h2{font-family:var(--display);font-weight:300;font-size:1.9rem;margin-bottom:3px}.book .bk-sub{color:var(--muted);font-size:.9rem;margin-bottom:22px}
+.bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:680px){.bk-grid{grid-template-columns:1fr}}
+.bk-block h4{font-family:var(--body);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px;font-weight:600;border-bottom:1px solid var(--line2);padding-bottom:6px}
+.bk-block p{font-size:.92rem;margin-bottom:5px}.bk-block .q{font-family:var(--display);font-style:italic;font-size:1.02rem;line-height:1.45}.bk-block .empty{color:var(--faint);font-style:italic;font-size:.86rem}
+.bk-tags{display:flex;flex-wrap:wrap;gap:6px}.bk-tags span{font-size:.78rem;border:1px solid var(--line);color:var(--gold-soft);padding:3px 10px;border-radius:99px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#231a1d;font-weight:600;font-size:.85rem;padding:11px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.35s;z-index:10000;box-shadow:0 16px 40px -12px rgba(0,0,0,.6)}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{margin-top:34px;text-align:center;color:var(--faint);font-size:.74rem}footer b{color:var(--muted);font-weight:500}
+/* Print document (clean, light) */
+#printRoot{display:none}
+@media print{
+  @page{size:A4;margin:13mm}
+  html,body{background:#fff!important}
+  body::before{display:none!important}
+  body>.wrap,.toast{display:none!important}
+  #printRoot{display:block!important;color:#241a1d;font-family:'Jost',sans-serif}
+  .pd-table{width:100%;border-collapse:collapse}
+  .pd-table thead{display:table-header-group}
+  .pd-table th,.pd-table td{padding:0;text-align:left;font-weight:400;vertical-align:top}
+  .pd-header{padding:0 0 9px;border-bottom:2px solid #c9a24e;margin-bottom:15px}
+  .pd-header .pd-kick{letter-spacing:.3em;text-transform:uppercase;color:#a07e38;font-size:9.5px;font-weight:700}
+  .pd-header .pd-h1{font-family:'Fraunces',serif;font-weight:600;font-size:29px;margin:4px 0 2px;color:#241a1d;line-height:1.05}
+  .pd-header .pd-sub{font-family:'Fraunces',serif;font-style:italic;color:#7a2e43;font-size:13.5px}
+  .pd-header .pd-meta{color:#9a9a9a;font-size:9px;margin-top:6px}
+  .pd-sec{margin-bottom:15px}
+  .pd-sec h2{font-family:'Fraunces',serif;font-weight:500;font-size:16px;color:#7a2e43;border-bottom:1px solid #e6ddd6;padding-bottom:4px;margin-bottom:9px;break-after:avoid}
+  .pd-block{break-inside:avoid;margin-bottom:9px}
+  .pd-block h3{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#a07e38;margin-bottom:2px;font-weight:700}
+  .pd-block p{font-size:11.5px;color:#241a1d;line-height:1.42}
+  .pd-block .pdq{font-family:'Fraunces',serif;font-style:italic;font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Estudio de Marca · Manual interactivo</div>
+    <h1 class="title">Construyamos la marca <em>de adentro hacia afuera</em>.</h1>
+    <p class="lead">No es elegir colores: es definir <b>por qué existe</b>, <b>para quién</b>, <b>qué promete</b> y <b>cómo se ve y suena</b>. Avanzá con el botón <b>Siguiente</b>, ajustá cada decisión (vienen con una propuesta sugerida) y mirá el <b>Brand Board</b> a la derecha. Al final exportás el <b>Manual de Marca</b>. <b>Se guarda solo.</b></p>
+    <div class="topbar"><div class="tabs" id="tabs"></div><div class="progress"><div class="bar"><i id="barFill"></i></div><span id="progTxt">0%</span></div></div>
+  </header>
+  <div class="layout">
+    <main id="main"></main>
+    <aside class="board-wrap">
+      <div class="panel-label"><span class="dot"></span> Brand Board · vista previa</div>
+      <div class="board" id="board">
+        <div class="bd-logo" id="bdLogo"></div><div class="bd-claim" id="bdClaim"></div><div class="bd-pos" id="bdPos"></div>
+        <div class="bd-sec"><h5>Personalidad</h5><div class="pbars" id="bdPers"></div></div>
+        <div class="bd-sec"><h5>Valores</h5><div class="vchips" id="bdVals"></div></div>
+        <div class="voice" id="bdVoice"></div>
+        <div class="bd-foot"><span id="bdFonts"></span><span class="sw" id="bdSw"></span></div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" onclick="exportPDF()">⎙ Descargar PDF</button>
+        <button class="btn" onclick="exportMd()">↓ .md</button>
+        <button class="btn" onclick="copyLink()">🔗 Enlace</button>
+        <button class="btn" onclick="resetAll()">↺ Reiniciar</button>
+      </div>
+      <div class="pdfhint">Tip PDF: en el diálogo, elegí “Guardar como PDF” y desactivá “Encabezados y pies de página”.</div>
+    </aside>
+  </div>
+  <footer>Hecho para <b>Asta Bazar</b> — el bazar premium de pastelería de Mauricio Asta · borrador de identidad</footer>
+</div>
+<div id="printRoot"></div>
+<div class="toast" id="toast"></div>
+<script>
+const PALETTES={plomo:{bg:'#241a1d',text:'#f1e9e3',acc:'#c9a24e',mut:'#b59c93',hex:['#241a1d','#c9a24e','#f1e9e3','#7a2e43']},borravino:{bg:'#fbf4ee',text:'#3a2230',acc:'#7a2e43',mut:'#9c7a86',hex:['#fbf4ee','#7a2e43','#3a2230','#d8a24e']},oliva:{bg:'#20241c',text:'#edead9',acc:'#b08d57',mut:'#a6a88f',hex:['#20241c','#b08d57','#edead9','#6b7257']},noche:{bg:'#121013',text:'#f3eee6',acc:'#d8c19a',mut:'#9c958c',hex:['#121013','#d8c19a','#f3eee6','#8a6f52']}};
+const FONTS={fraunces:{display:"'Fraunces',serif",body:"'Jost',sans-serif",label:'Fraunces + Jost'},playfair:{display:"'Playfair Display',serif",body:"'Mulish',sans-serif",label:'Playfair Display + Mulish'},cormorant:{display:"'Cormorant Garamond',serif",body:"'Outfit',sans-serif",label:'Cormorant + Outfit'},dmserif:{display:"'DM Serif Display',serif",body:"'Manrope',sans-serif",label:'DM Serif Display + Manrope'}};
+const VOICE={calido:'“Bienvenido a casa: elegí, horneá y disfrutá.”',experto:'“Selección de Mauricio: calidad profesional, verificada.”',chispa:'“Tus postres están por subir de categoría. ¿Arrancamos?”'};
+const NAMECRIT=[['mem','Memorable'],['dec','Fácil de decir'],['uni','Único'],['esc','Escalable'],['disp','Disponible']];
+const PALDEF={bg:'#241a1d',text:'#f1e9e3',acc:'#c9a24e',detail:'#7a2e43'};
+const MOODKEYS=['cálido','artesanal','elegante','goloso','premium','minimal','nostálgico','luminoso','sofisticado','casero'];
+
+const SECTIONS=[
+ {id:'estrategia',label:'Estrategia',intro:'El corazón de la marca: por qué existe, para quién y qué promete.',modules:[
+   {id:'proposito',type:'textarea',title:'Propósito',hint:'¿Por qué existe, más allá de vender?',def:'Acercar a cada casa las herramientas y el saber de un maestro pastelero, para que cualquiera cree cosas ricas y se sienta un profesional.',starters:['Acercar a cada casa las herramientas y el saber de un maestro pastelero.','Hacer que hornear en casa sea un placer profesional y accesible.']},
+   {id:'vision',type:'textarea',title:'Visión',hint:'¿En qué se quiere convertir?',def:'Ser el bazar de pastelería de referencia en Argentina, curado por Mauricio Asta.',starters:['Ser EL bazar premium de pastelería de Argentina.','La marca de referencia para quien se toma en serio la repostería en casa.']},
+   {id:'valores',type:'multi',title:'Valores',hint:'Elegí de 3 a 5.',min:3,max:5,custom:true,def:['curaduria','calidez','calidad','cercania'],options:[{id:'curaduria',label:'Curaduría experta'},{id:'calidad',label:'Calidad real'},{id:'calidez',label:'Calidez'},{id:'cercania',label:'Cercanía'},{id:'inspiracion',label:'Inspiración'},{id:'autenticidad',label:'Autenticidad'},{id:'diseno',label:'Diseño'},{id:'confianza',label:'Confianza'},{id:'placer',label:'Placer'}]},
+   {id:'persona',type:'compose',title:'Cliente ideal',hint:'¿A quién le hablamos?',template:'{quien}, de {edad}. Le encanta {ama} y busca {busca}. Lo que la frena: {frena}.',fields:[{key:'quien',label:'¿Quién es?',def:'Ana, fanática de la repostería en casa'},{key:'edad',label:'Edad / perfil',def:'30-50, clase media-alta'},{key:'ama',label:'Le encanta…',def:'hornear los findes y regalar lo que hace'},{key:'busca',label:'Busca…',def:'herramientas que funcionen, sin perder horas'},{key:'frena',label:'La frena…',def:'no saber qué comprar ni en quién confiar'}]},
+   {id:'valueprop',type:'compose',title:'Propuesta de valor',hint:'La promesa central.',template:'Para {publico} que {necesidad}, {marca} ofrece {beneficio}, gracias a {razon}.',fields:[{key:'publico',label:'Para…',def:'quienes aman hornear en casa'},{key:'necesidad',label:'que…',def:'quieren resultados profesionales'},{key:'beneficio',label:'ofrecemos…',def:'un bazar curado de herramientas premium que sí funcionan'},{key:'razon',label:'gracias a…',def:'la selección y el aval de Mauricio Asta'}]}
+ ]},
+ {id:'posicion',label:'Posicionamiento',intro:'Cómo queremos que nos perciban y qué nos hace distintos.',modules:[
+   {id:'categoria',type:'cards',title:'¿Cómo nos definimos?',hint:'La categoría con la que queremos que nos asocien.',custom:true,def:'bazar',options:[{id:'bazar',label:'Bazar premium de pastelería',desc:'Curaduría de herramientas y objetos.',sug:true,value:'el bazar premium de pastelería'},{id:'autor',label:'Marca de autor',desc:'Lo que elige y avala un maestro.',value:'la marca de pastelería de autor'},{id:'club',label:'Club de quienes hornean',desc:'Comunidad + productos.',value:'el club de quienes aman hornear'}]},
+   {id:'posicion',type:'compose',title:'Frase de posicionamiento',hint:'Se arma sola con lo que escribas.',template:'Para {publico}, {marca} es {categoria} que {beneficio}. A diferencia de {competencia}, lo logramos porque {razon}.',fields:[{key:'publico',label:'Para…',def:'quienes hornean en casa y quieren lo mejor'},{key:'categoria',label:'somos…',def:'el bazar premium de pastelería'},{key:'beneficio',label:'que…',def:'da herramientas curadas que sí funcionan'},{key:'competencia',label:'a diferencia de…',def:'Mercado Libre o los bazares sin marca'},{key:'razon',label:'porque…',def:'cada producto lo elige y avala Mauricio Asta'}]},
+   {id:'mapa',type:'map',title:'Mapa de competencia',hint:'Arrastrá los puntos para ubicar a cada competidor (y a nosotros) según precio y curaduría.',axisX:['Precio accesible','Premium'],axisY:['Curado por experto','Genérico / masivo'],points:[{id:'ml',label:'Mercado Libre',x:16,y:84},{id:'botica',label:'La Botica',x:42,y:58},{id:'premium',label:'Bazares premium',x:76,y:46},{id:'nos',label:'Asta Bazar',x:84,y:18,us:true}]},
+   {id:'diferenciadores',type:'multi',title:'Diferenciadores',hint:'Qué nos hace únicos.',min:2,max:5,custom:true,def:['curaduria_asta','comunidad','contenido','premium'],options:[{id:'curaduria_asta',label:'Curado por Mauricio Asta'},{id:'comunidad',label:'Comunidad de 1M'},{id:'contenido',label:'Contenido que enseña'},{id:'premium',label:'Experiencia premium'},{id:'packaging',label:'Packaging que enamora'},{id:'confianza',label:'Confianza del experto'},{id:'seleccion',label:'Selección, no catálogo infinito'}]},
+   {id:'arquetipo',type:'cards',title:'Arquetipo de marca',hint:'La personalidad profunda.',def:'sabio',options:[{id:'sabio',label:'El Sabio / Experto',desc:'Enseña, guía, da confianza.',sug:true,value:'El Sabio — enseña y da confianza'},{id:'creador',label:'El Creador',desc:'Inspira a crear.',value:'El Creador — inspira a crear'},{id:'cuidador',label:'El Cuidador',desc:'Cuida, recibe, hace sentir en casa.',value:'El Cuidador — cálido y protector'},{id:'amante',label:'El Amante / Esteta',desc:'Celebra el placer y la belleza.',value:'El Amante — placer y belleza'},{id:'mago',label:'El Mago',desc:'Transforma lo cotidiano.',value:'El Mago — transforma lo cotidiano'},{id:'heroe',label:'El Héroe',desc:'Te da con qué lograrlo.',value:'El Héroe — te da con qué lograrlo'}]}
+ ]},
+ {id:'verbal',label:'Identidad verbal',intro:'El nombre, la personalidad y cómo habla la marca.',modules:[
+   {id:'naming',type:'naming',title:'Exploración de nombres',hint:'Puntuá cada candidato (1 a 3 por criterio). El de mayor puntaje se marca como favorito.'},
+   {id:'nombre',type:'cards',title:'Nombre elegido',hint:'El que va en el Brand Board.',custom:true,def:'asta',options:[{id:'asta',label:'Asta Bazar',desc:'Directo: qué es y de quién es.',sug:true,value:'Asta Bazar'},{id:'casa',label:'Casa Asta',desc:'Cálido, marca-hogar.',value:'Casa Asta'},{id:'atelier',label:'Atelier Asta',desc:'Boutique, premium.',value:'Atelier Asta'},{id:'co',label:'Asta & Co.',desc:'Clásico, casa fundada.',value:'Asta & Co.'}]},
+   {id:'claim',type:'cards',title:'Claim / bajada',hint:'',custom:true,def:'autor',options:[{id:'autor',label:'Pastelería de autor para tu cocina',desc:'',sug:true,value:'Pastelería de autor para tu cocina'},{id:'herr',label:'Las herramientas de un maestro',desc:'',value:'Las herramientas de un maestro'},{id:'dulce',label:'Donde empieza lo dulce',desc:'',value:'Donde empieza lo dulce'}]},
+   {id:'_pers',type:'sliders',title:'Personalidad de marca',hint:'Posicioná la marca en cada escala, del 1 al 10.',sliders:[{id:'p1',left:'Clásica',right:'Moderna',def:4},{id:'p2',left:'Seria',right:'Divertida',def:6},{id:'p3',left:'Accesible',right:'Exclusiva',def:7},{id:'p4',left:'Sobria',right:'Expresiva',def:5},{id:'p5',left:'Profesional',right:'Cálida',def:6}]},
+   {id:'tono',type:'cards',title:'Tono de voz',hint:'Cómo le habla al cliente.',def:'experto',live:'tone',customRich:true,options:[{id:'calido',label:'Cálido y cercano',desc:'Como un amigo que sabe de cocina.',value:'Cálido y cercano'},{id:'experto',label:'Experto y sobrio',desc:'Seguro, profesional, de pocas palabras.',sug:true,value:'Experto y sobrio'},{id:'chispa',label:'Con chispa',desc:'Divertido, jugado.',value:'Con chispa'}]},
+   {id:'pitch',type:'textarea',title:'Elevator pitch',hint:'La marca en 2 frases.',def:'Asta Bazar es el bazar premium de pastelería curado por Mauricio Asta. Las mismas herramientas y caprichos que usa un maestro, ahora en tu cocina.',starters:['Asta Bazar es el bazar premium de pastelería curado por Mauricio Asta.']}
+ ]},
+ {id:'visual',label:'Identidad visual',intro:'Cómo se ve la marca. Mirá cómo cambia el Brand Board con cada elección.',modules:[
+   {id:'paleta',type:'cards',title:'Paleta de color',hint:'',def:'plomo',live:'palette',customPalette:true,options:[{id:'plomo',label:'Plomo & Oro',desc:'Sobrio, premium.',sug:true},{id:'borravino',label:'Borravino & Crema',desc:'Cálido, goloso.'},{id:'oliva',label:'Oliva & Latón',desc:'Natural, artesanal.'},{id:'noche',label:'Noche & Champagne',desc:'Elegante, de lujo.'}]},
+   {id:'tipografia',type:'cards',title:'Tipografía',hint:'El par de fuentes.',def:'fraunces',live:'font',options:[{id:'fraunces',label:'Fraunces + Jost',desc:'Serif cálida + sans.',sug:true},{id:'playfair',label:'Playfair + Mulish',desc:'Editorial.'},{id:'cormorant',label:'Cormorant + Outfit',desc:'Fina, aristocrática.'},{id:'dmserif',label:'DM Serif + Manrope',desc:'Moderna.'}]},
+   {id:'logo',type:'cards',title:'Dirección del logo',hint:'',def:'mono',live:'logo',options:[{id:'mono',label:'Monograma “A”',desc:'La inicial como sello.',sug:true,value:'Monograma “A”'},{id:'badge',label:'Sello / insignia',desc:'Casa fundada.',value:'Sello / insignia'},{id:'word',label:'Wordmark puro',desc:'Solo el nombre.',value:'Wordmark puro'},{id:'util',label:'Símbolo + utensilio',desc:'Ícono + nombre.',value:'Símbolo + utensilio'}]},
+   {id:'foto',type:'cards',title:'Estilo fotográfico',hint:'',def:'apetitoso',options:[{id:'apetitoso',label:'Cálido y apetitoso',desc:'Luz cálida.',sug:true,value:'Cálido y apetitoso'},{id:'editorial',label:'Minimal editorial',desc:'Fondos limpios.',value:'Minimal editorial'},{id:'rustico',label:'Artesanal rústico',desc:'Texturas, madera.',value:'Artesanal rústico'},{id:'lujo',label:'Lujo oscuro',desc:'Dramático.',value:'Lujo oscuro'}]},
+   {id:'grafismo',type:'cards',title:'Grafismo / textura',hint:'El detalle que se repite.',def:'sello',options:[{id:'sello',label:'Sellos y monograma',desc:'Clásico de repostería.',sug:true,value:'Sellos y monograma'},{id:'lineas',label:'Líneas finas doradas',desc:'Editorial.',value:'Líneas finas doradas'},{id:'ilustra',label:'Ilustración de utensilios',desc:'Artesanal.',value:'Ilustración de utensilios'},{id:'papel',label:'Texturas de papel',desc:'De panadería.',value:'Texturas de papel'}]},
+   {id:'mood',type:'multi',title:'Moodboard (palabras)',hint:'Elegí las palabras que describen el clima visual, o sumá las tuyas.',min:3,custom:true,def:['cálido','artesanal','elegante','goloso'],options:MOODKEYS.map(k=>({id:k,label:k}))}
+ ]},
+ {id:'resumen',label:'Manual',resumen:true,intro:'Todo lo decidido, compilado. Descargá el PDF prolijo o el .md.'}
+];
+const ALLMODS=[];SECTIONS.forEach(s=>(s.modules||[]).forEach(m=>ALLMODS.push(m)));
+function defState(m){
+  if(m.type==='multi')return (m.def||[]).slice();
+  if(m.type==='compose'){const o={};m.fields.forEach(f=>o[f.key]=f.def||'');return o;}
+  if(m.type==='sliders'){const o={};m.sliders.forEach(sl=>o[sl.id]=sl.def);return o;}
+  if(m.type==='map'){const o={};m.points.forEach(p=>o[p.id]={x:p.x,y:p.y});return o;}
+  if(m.type==='naming')return {rows:[{name:'Asta Bazar',s:{mem:3,dec:3,uni:2,esc:3,disp:2}},{name:'Casa Asta',s:{mem:3,dec:3,uni:2,esc:3,disp:2}},{name:'Atelier Asta',s:{mem:2,dec:2,uni:3,esc:2,disp:3}},{name:'Asta & Co.',s:{mem:2,dec:2,uni:2,esc:3,disp:2}}]};
+  return m.def||'';
+}
+let state={};ALLMODS.forEach(m=>state[m.id]=defState(m));
+let customVals={tono:{t:'',d:''},palette:Object.assign({},PALDEF)};
+let active=0;
+try{const fh=location.hash.length>1?JSON.parse(decodeURIComponent(location.hash.slice(1))):null;const sv=fh||JSON.parse(localStorage.getItem('astaBrand4')||'null');if(sv){for(const k in sv.state||{})state[k]=sv.state[k];customVals=Object.assign(customVals,sv.custom||{});if(typeof sv.active==='number')active=sv.active;}}catch(e){}
+if(!customVals.tono)customVals.tono={t:'',d:''};if(!customVals.palette)customVals.palette=Object.assign({},PALDEF);
+const esc=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+const tabsEl=document.getElementById('tabs');
+SECTIONS.forEach((s,i)=>{const b=document.createElement('button');b.className='tab';b.dataset.i=i;b.innerHTML=`<span class="tn">${i+1}</span><span>${s.label}</span><span class="pct" id="pct-${i}"></span>`;b.onclick=()=>goTo(i);tabsEl.appendChild(b);});
+function syncTabs(){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',+t.dataset.i===active));}
+function goTo(i){active=Math.max(0,Math.min(SECTIONS.length-1,i));persist();renderSection();syncTabs();window.scrollTo({top:0,behavior:'smooth'});}
+
+function optLabel(m,id){const o=(m.options||[]).find(x=>x.id===id);return o?(o.value||o.label):'';}
+function namingWinner(){const r=state.naming.rows;if(!r.length)return null;let best=r[0],bt=-1;r.forEach(row=>{const t=NAMECRIT.reduce((a,c)=>a+(row.s[c[0]]||0),0);if(t>bt){bt=t;best=row;}});return best;}
+function dispVal(m){
+  if(m.type==='multi')return (state[m.id]||[]).map(id=>{const o=(m.options||[]).find(x=>x.id===id);return o?o.label:id;}).join(', ');
+  if(m.type==='cards'){
+    if(m.id==='tono'&&state.tono==='__custom'){const c=customVals.tono||{};return (c.t||'')+(c.d?' — '+c.d:'');}
+    if(m.id==='paleta'&&state.paleta==='__palcustom')return 'Personalizada ('+getPalette().hex.join(', ')+')';
+    if(state[m.id]==='__custom')return (customVals[m.id]||'').trim();
+    return optLabel(m,state[m.id]);
+  }
+  if(m.type==='compose')return assemble(m,true);
+  if(m.type==='sliders')return m.sliders.map(sl=>`${sl.left}–${sl.right}: ${state[m.id][sl.id]}/10`).join('  ·  ');
+  if(m.type==='naming'){const w=namingWinner();return w?w.name+' (favorito)':'';}
+  if(m.type==='map')return 'Asta Bazar: premium + curado por experto';
+  return (state[m.id]||'').trim();
+}
+function isDone(m){
+  if(m.type==='multi')return (state[m.id]||[]).length>0;
+  if(m.type==='sliders'||m.type==='map'||m.type==='naming')return true;
+  if(m.type==='compose')return m.fields.some(f=>(state[m.id][f.key]||'').trim());
+  if(m.id==='tono'&&state.tono==='__custom')return !!(customVals.tono&&customVals.tono.t);
+  if(m.type==='cards'&&state[m.id]==='__custom')return !!(customVals[m.id]||'').trim();
+  return !!(state[m.id]||'').trim();
+}
+function assemble(m,plain){let t=m.template;m.fields.forEach(f=>{let v=(state[m.id][f.key]||'').trim();t=t.replace('{'+f.key+'}',v?(plain?v:'<b>'+esc(v)+'</b>'):(plain?'…':'<b>…</b>'));});t=t.replace('{marca}',plain?getName():'<b>'+esc(getName())+'</b>');return t;}
+function getName(){const m=ALLMODS.find(x=>x.id==='nombre');return (state.nombre==='__custom'?(customVals.nombre||'').trim():optLabel(m,state.nombre))||'Tu marca';}
+function getClaim(){const m=ALLMODS.find(x=>x.id==='claim');return state.claim==='__custom'?(customVals.claim||'').trim():optLabel(m,state.claim);}
+function getPalette(){if(state.paleta==='__palcustom'){const c=customVals.palette||PALDEF;return {bg:c.bg,text:c.text,acc:c.acc,mut:c.detail,hex:[c.bg,c.acc,c.text,c.detail]};}return PALETTES[state.paleta]||PALETTES.plomo;}
+function getFonts(){return FONTS[state.tipografia]||FONTS.fraunces;}
+
+const main=document.getElementById('main');
+function renderSection(){const s=SECTIONS[active];main.innerHTML='';const intro=document.createElement('p');intro.className='sec-intro';intro.innerHTML=s.intro||'';main.appendChild(intro);
+  if(s.resumen){main.appendChild(renderBook());}
+  else{s.modules.forEach(m=>main.appendChild(renderModule(m)));}
+  main.appendChild(renderNav());refresh();}
+function renderNav(){const w=document.createElement('div');w.className='secnav';
+  if(active>0){const b=document.createElement('button');b.className='btn big';b.innerHTML='←  '+SECTIONS[active-1].label;b.onclick=()=>goTo(active-1);w.appendChild(b);}else{w.appendChild(document.createElement('span'));}
+  if(active<SECTIONS.length-1){const b=document.createElement('button');b.className='btn primary big';b.innerHTML=(active===SECTIONS.length-2?'Ver el Manual':'Siguiente: '+SECTIONS[active+1].label)+'  →';b.onclick=()=>goTo(active+1);w.appendChild(b);}else{w.appendChild(document.createElement('span'));}
+  return w;}
+function modShell(m){const d=document.createElement('section');d.className='mod';d.innerHTML=`<div class="mod-h"><span class="mdone" id="md-${m.id}"></span><div><h3>${m.title}</h3>${m.hint?`<div class="hint">${m.hint}</div>`:''}</div></div>`;return d;}
+function markPressed(m){document.querySelectorAll(`.opt[data-m="${m.id}"]`).forEach(b=>b.setAttribute('aria-pressed',state[m.id]===b.dataset.o));}
+
+function renderModule(m){
+  const d=modShell(m);
+  if(m.type==='cards'){const w=document.createElement('div');w.className='opts';
+    (m.options||[]).forEach(o=>{const b=document.createElement('button');b.className='opt';b.type='button';b.dataset.m=m.id;b.dataset.o=o.id;
+      let ex='';if(m.live==='palette'){const p=PALETTES[o.id];ex=`<div class="swatches"><i style="background:${p.bg}"></i><i style="background:${p.acc}"></i><i style="background:${p.text}"></i><i style="background:${p.hex[3]}"></i></div>`;}
+      if(m.live==='font'){const f=FONTS[o.id];ex=`<div class="fontprev" style="font-family:${f.display}">Asta <span style="font-family:${f.body};color:var(--muted);font-size:.78rem">· ${f.label.split(' + ')[1]}</span></div>`;}
+      b.innerHTML=`<span class="tick"></span><span class="ol">${o.label} ${o.sug?'<span class="sug">sugerido</span>':''}</span>${o.desc?`<span class="od">${o.desc}</span>`:''}${ex}`;
+      b.onclick=()=>{state[m.id]=o.id;markPressed(m);refresh();};w.appendChild(b);});
+    if(m.customRich){
+      const b=document.createElement('button');b.className='opt';b.type='button';b.dataset.m=m.id;b.dataset.o='__custom';b.style.gridColumn='1 / -1';
+      const c=customVals[m.id]||{t:'',d:''};
+      b.innerHTML=`<span class="tick"></span><span class="ol">Otro (definí el tuyo)</span><input type="text" class="ti" placeholder="Título (ej. Inspirador, Audaz...)" value="${esc(c.t)}"><textarea class="de" rows="2" placeholder="Explicación: cómo le habla la marca al cliente">${esc(c.d)}</textarea>`;
+      const ti=b.querySelector('.ti'),de=b.querySelector('.de');
+      [ti,de].forEach(el=>el.onclick=e=>e.stopPropagation());
+      const upd=()=>{customVals[m.id]={t:ti.value,d:de.value};state[m.id]='__custom';markPressed(m);refresh();};
+      ti.oninput=upd;de.oninput=upd;b.onclick=()=>{state[m.id]='__custom';ti.focus();markPressed(m);refresh();};
+      w.appendChild(b);
+    }
+    if(m.customPalette){
+      const b=document.createElement('button');b.className='opt';b.type='button';b.dataset.m=m.id;b.dataset.o='__palcustom';b.style.gridColumn='1 / -1';
+      const c=customVals.palette||PALDEF;
+      b.innerHTML=`<span class="tick"></span><span class="ol">Crear una paleta propia</span><div class="palpick">
+        <label>Fondo<input type="color" data-k="bg" value="${c.bg}"></label>
+        <label>Texto<input type="color" data-k="text" value="${c.text}"></label>
+        <label>Acento<input type="color" data-k="acc" value="${c.acc}"></label>
+        <label>Detalle<input type="color" data-k="detail" value="${c.detail}"></label></div>`;
+      b.querySelectorAll('input[type=color]').forEach(inp=>{inp.onclick=e=>e.stopPropagation();inp.oninput=()=>{customVals.palette[inp.dataset.k]=inp.value;state.paleta='__palcustom';markPressed(m);refresh();};});
+      b.onclick=()=>{state.paleta='__palcustom';markPressed(m);refresh();};
+      w.appendChild(b);
+    }
+    if(m.custom){const b=document.createElement('button');b.className='opt';b.type='button';b.dataset.m=m.id;b.dataset.o='__custom';b.style.gridColumn='1 / -1';
+      b.innerHTML=`<span class="tick"></span><span class="ol">Otro (escribilo)</span><input type="text" placeholder="Escribí tu opción..." value="${esc(customVals[m.id]||'')}">`;
+      const inp=b.querySelector('input');inp.onclick=e=>e.stopPropagation();inp.oninput=()=>{customVals[m.id]=inp.value;state[m.id]='__custom';markPressed(m);refresh();};
+      b.onclick=()=>{state[m.id]='__custom';inp.focus();markPressed(m);refresh();};w.appendChild(b);}
+    d.appendChild(w);setTimeout(()=>markPressed(m),0);
+  }
+  else if(m.type==='multi'){const w=document.createElement('div');w.className='chips';
+    (m.options||[]).forEach(o=>{const c=document.createElement('button');c.className='chip'+((state[m.id]||[]).includes(o.id)?' on':'');c.type='button';c.textContent=o.label;
+      c.onclick=()=>{const a=state[m.id];const i=a.indexOf(o.id);if(i>=0)a.splice(i,1);else{if(m.max&&a.length>=m.max){toast('Máximo '+m.max);return;}a.push(o.id);}c.classList.toggle('on');refresh();};w.appendChild(c);});
+    if(m.custom){const c=document.createElement('button');c.className='chip add';c.type='button';c.textContent='+ agregar';c.onclick=()=>{const v=prompt('Agregá una opción (texto):');if(v&&v.trim()){const id='x'+m.options.length+'_'+Math.floor(state[m.id].length);m.options.push({id,label:v.trim()});state[m.id].push(id);renderSection();}};w.appendChild(c);}
+    d.appendChild(w);const h=document.createElement('div');h.className='minihelp';h.textContent=(m.min?'Al menos '+m.min:'')+(m.max?(m.min?', ':'')+'hasta '+m.max:'')+'.';d.appendChild(h);
+  }
+  else if(m.type==='sliders'){const w=document.createElement('div');w.className='sliders';
+    m.sliders.forEach(sl=>{const row=document.createElement('div');row.className='slider';row.innerHTML=`<div class="sl-top"><span class="lf" id="lf-${sl.id}">${sl.left}</span><span class="slv" id="slv-${sl.id}">${state[m.id][sl.id]} / 10</span><span class="rt" id="rt-${sl.id}">${sl.right}</span></div>`;
+      const inp=document.createElement('input');inp.type='range';inp.min=1;inp.max=10;inp.step=1;inp.value=state[m.id][sl.id];
+      inp.oninput=()=>{state[m.id][sl.id]=+inp.value;document.getElementById('slv-'+sl.id).textContent=inp.value+' / 10';hl(sl);refresh();};row.appendChild(inp);w.appendChild(row);setTimeout(()=>hl(sl),0);});d.appendChild(w);
+  }
+  else if(m.type==='textarea'){const w=document.createElement('div');w.className='field';
+    const ta=document.createElement('textarea');ta.rows=3;ta.value=state[m.id]||'';ta.placeholder=m.placeholder||'Escribí aquí...';
+    ta.oninput=()=>{state[m.id]=ta.value;refresh();};w.appendChild(ta);
+    if(m.starters){const st=document.createElement('div');st.className='starters';m.starters.forEach(s=>{const b=document.createElement('button');b.className='starter';b.type='button';b.textContent='“'+(s.length>54?s.slice(0,52)+'…':s)+'”';b.title=s;b.onclick=()=>{state[m.id]=s;ta.value=s;refresh();};st.appendChild(b);});w.appendChild(st);}
+    d.appendChild(w);
+  }
+  else if(m.type==='compose'){const w=document.createElement('div');w.className='compose';const sent=document.createElement('div');sent.className='csentence';sent.id='cs-'+m.id;sent.innerHTML=assemble(m);w.appendChild(sent);
+    const grid=document.createElement('div');grid.className='cgrid';m.fields.forEach(f=>{const fd=document.createElement('div');fd.className='cfield';fd.innerHTML=`<label>${f.label}</label>`;const inp=document.createElement('input');inp.type='text';inp.value=state[m.id][f.key]||'';inp.placeholder=f.def||'';inp.oninput=()=>{state[m.id][f.key]=inp.value;sent.innerHTML=assemble(m);refresh();};fd.appendChild(inp);grid.appendChild(fd);});w.appendChild(grid);d.appendChild(w);
+  }
+  else if(m.type==='map'){d.appendChild(renderMap(m));}
+  else if(m.type==='naming'){d.appendChild(renderNaming(m));}
+  return d;
+}
+function hl(sl){const v=state._pers[sl.id];const lf=document.getElementById('lf-'+sl.id),rt=document.getElementById('rt-'+sl.id);if(lf&&rt){lf.style.opacity=v<5.5?1:.5;rt.style.opacity=v>5.5?1:.5;}}
+
+function renderMap(m){const w=document.createElement('div');w.className='mapwrap';
+  w.innerHTML=`<div class="maplabels"><span>${m.axisX[0]}</span><span>${m.axisX[1]}</span></div>`;
+  const box=document.createElement('div');box.className='mapbox';box.id='mapbox';
+  box.innerHTML=`<div class="mapyl top">▲ ${m.axisY[0]}</div><div class="mapyl bot">▼ ${m.axisY[1]}</div>`;
+  m.points.forEach(p=>{const pos=state.mapa[p.id]||{x:p.x,y:p.y};const dot=document.createElement('div');dot.className='mdot'+(p.us?' us':'');dot.style.left=pos.x+'%';dot.style.top=pos.y+'%';dot.dataset.p=p.id;dot.innerHTML=`<i></i><span>${p.label}</span>`;
+    dot.addEventListener('pointerdown',e=>{e.preventDefault();dot.setPointerCapture(e.pointerId);const rect=box.getBoundingClientRect();
+      const move=ev=>{let x=(ev.clientX-rect.left)/rect.width*100,y=(ev.clientY-rect.top)/rect.height*100;x=Math.max(2,Math.min(98,x));y=Math.max(3,Math.min(97,y));dot.style.left=x+'%';dot.style.top=y+'%';state.mapa[p.id]={x:Math.round(x),y:Math.round(y)};};
+      const up=()=>{box.removeEventListener('pointermove',move);box.removeEventListener('pointerup',up);persist();};
+      box.addEventListener('pointermove',move);box.addEventListener('pointerup',up);});
+    box.appendChild(dot);});
+  w.appendChild(box);return w;}
+
+function renderNaming(m){const w=document.createElement('div');const tbl=document.createElement('table');tbl.className='namt';
+  const build=()=>{const win=namingWinner();let h='<tr><th>Candidato</th>'+NAMECRIT.map(c=>`<th>${c[1]}</th>`).join('')+'<th>Total</th><th></th></tr>';
+    state.naming.rows.forEach((row,ri)=>{const tot=NAMECRIT.reduce((a,c)=>a+(row.s[c[0]]||0),0);h+=`<tr class="${win&&win===row?'win':''}"><td>${esc(row.name)}</td>`+NAMECRIT.map(c=>`<td><span class="pips" data-r="${ri}" data-c="${c[0]}">${[1,2,3].map(n=>`<i class="${(row.s[c[0]]||0)>=n?'on':''}" data-n="${n}"></i>`).join('')}</span></td>`).join('')+`<td class="namtot">${tot}</td><td><button class="namx" data-rm="${ri}">×</button></td></tr>`;});
+    tbl.innerHTML=h;
+    tbl.querySelectorAll('.pips').forEach(p=>p.onclick=e=>{const i=e.target.closest('i');if(!i)return;state.naming.rows[+p.dataset.r].s[p.dataset.c]=+i.dataset.n;build();refresh();});
+    tbl.querySelectorAll('.namx').forEach(b=>b.onclick=()=>{state.naming.rows.splice(+b.dataset.rm,1);build();refresh();});};
+  build();w.appendChild(tbl);
+  const add=document.createElement('div');add.className='namadd';const btn=document.createElement('button');btn.className='chip add';btn.type='button';btn.textContent='+ agregar candidato';
+  btn.onclick=()=>{const v=prompt('Nombre candidato:');if(v&&v.trim()){state.naming.rows.push({name:v.trim(),s:{mem:2,dec:2,uni:2,esc:2,disp:2}});build();refresh();}};add.appendChild(btn);w.appendChild(add);return w;}
+
+function refresh(){const pal=getPalette(),fnt=getFonts(),bd=document.getElementById('board');
+  bd.style.setProperty('--pbg',pal.bg);bd.style.setProperty('--ptext',pal.text);bd.style.setProperty('--pacc',pal.acc);bd.style.setProperty('--pmut',pal.mut);bd.style.setProperty('--pdisp',fnt.display);bd.style.setProperty('--pbody',fnt.body);
+  const name=getName(),initial=(name.trim()[0]||'A').toUpperCase(),sub=name.toLowerCase().includes('asta')?'':'by Mauricio Asta';
+  const util=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="${pal.acc}" stroke-width="1.5" stroke-linecap="round"><path d="M12 2c2 3 2 6 0 8-2-2-2-5 0-8z"/><path d="M8 11c2 1 2.6 3 2.2 5.2"/><path d="M16 11c-2 1-2.6 3-2.2 5.2"/></svg>`;
+  let lg;if(state.logo==='word')lg=`<div class="bname">${esc(name)}${sub?`<span class="by">${sub}</span>`:''}</div>`;else if(state.logo==='badge')lg=`<div class="mono badge">${initial}</div><div class="bname">${esc(name)}${sub?`<span class="by">${sub}</span>`:''}</div>`;else if(state.logo==='util')lg=`<div class="mono" style="background:transparent;border:1.5px solid ${pal.acc}">${util}</div><div class="bname">${esc(name)}${sub?`<span class="by">${sub}</span>`:''}</div>`;else lg=`<div class="mono">${initial}</div><div class="bname">${esc(name)}${sub?`<span class="by">${sub}</span>`:''}</div>`;
+  document.getElementById('bdLogo').innerHTML=lg;document.getElementById('bdClaim').textContent=getClaim()||'—';
+  const posM=ALLMODS.find(x=>x.id==='posicion');document.getElementById('bdPos').innerHTML=posM?assemble(posM):'';
+  const pm=ALLMODS.find(x=>x.id==='_pers');document.getElementById('bdPers').innerHTML=pm.sliders.map(sl=>{const v=state._pers[sl.id];return `<div class="pbar"><span>${sl.left}</span><span class="tk"><i style="left:${(v-1)/9*100}%"></i></span><span class="rt">${sl.right}</span><span class="pv">${v}</span></div>`;}).join('');
+  const vm=ALLMODS.find(x=>x.id==='valores');const vals=(state.valores||[]).map(id=>{const o=vm.options.find(x=>x.id===id);return o?o.label:id;});
+  document.getElementById('bdVals').innerHTML=vals.length?vals.map(v=>`<span>${esc(v)}</span>`).join(''):'<span style="opacity:.5">—</span>';
+  let voice;if(state.tono==='__custom'){const c=customVals.tono||{};voice=(c.d||c.t)?'“'+esc(c.d||c.t)+'”':'—';}else voice=VOICE[state.tono]||VOICE.experto;
+  document.getElementById('bdVoice').innerHTML=voice;document.getElementById('bdFonts').textContent=fnt.label;document.getElementById('bdSw').innerHTML=pal.hex.map(h=>`<i style="background:${h}"></i>`).join('');
+  ALLMODS.forEach(m=>{const e=document.getElementById('md-'+m.id);if(e)e.classList.toggle('on',isDone(m));});
+  const done=ALLMODS.filter(isDone).length,tot=ALLMODS.length;document.getElementById('barFill').style.width=Math.round(done/tot*100)+'%';document.getElementById('progTxt').textContent=Math.round(done/tot*100)+'% · '+done+'/'+tot;
+  SECTIONS.forEach((s,i)=>{const el=document.getElementById('pct-'+i);if(el){if(!s.modules){el.textContent='';return;}el.textContent=s.modules.filter(isDone).length+'/'+s.modules.length;}});
+  persist();try{buildPrintDoc();}catch(e){}}
+function persist(){try{localStorage.setItem('astaBrand4',JSON.stringify({state,custom:customVals,active}));}catch(e){}}
+
+const BOOKMAP=[['Estrategia',[['Propósito','proposito','q'],['Visión','vision','q'],['Valores','valores','t'],['Cliente ideal','persona','p'],['Propuesta de valor','valueprop','q']]],
+  ['Posicionamiento',[['Categoría','categoria','p'],['Posicionamiento','posicion','q'],['Mapa de competencia','mapa','p'],['Diferenciadores','diferenciadores','t'],['Arquetipo','arquetipo','p']]],
+  ['Identidad verbal',[['Nombres evaluados','naming','p'],['Nombre','nombre','p'],['Claim','claim','q'],['Personalidad','_pers','p'],['Tono de voz','tono','p'],['Elevator pitch','pitch','q']]],
+  ['Identidad visual',[['Paleta','__pal','p'],['Tipografía','__fonts','p'],['Logo','logo','p'],['Estilo fotográfico','foto','p'],['Grafismo','grafismo','p'],['Mood','mood','t']]]];
+function bookValue(id){if(id==='__pal')return getPalette().hex.join('  ·  ');if(id==='__fonts')return getFonts().label;if(id==='nombre')return getName();if(id==='claim')return getClaim();const m=ALLMODS.find(x=>x.id===id);return m?dispVal(m):'';}
+function renderBook(){const d=document.createElement('div');d.className='book';
+  let inner='';BOOKMAP.forEach(g=>{g[1].forEach(b=>{const v=bookValue(b[1]);let body;if(!v)body='<p class="empty">sin definir</p>';else if(b[2]==='q')body=`<p class="q">“${esc(v)}”</p>`;else body=`<p>${esc(v)}</p>`;inner+=`<div class="bk-block"><h4>${b[0]}</h4>${body}</div>`;});});
+  d.innerHTML=`<h2>Manual de Marca — ${esc(getName())}</h2><div class="bk-sub">Borrador del taller de identidad · ${getFonts().label} · ${getPalette().hex[1]}</div><div class="bk-grid">${inner}</div>`;return d;}
+
+function buildPrintDoc(){
+  const pal=getPalette();
+  const header=`<div class="pd-header"><div class="pd-kick">Manual de Marca</div><div class="pd-h1">${esc(getName())}</div><div class="pd-sub">${esc(getClaim()||'')}</div><div class="pd-meta">${getFonts().label}  ·  ${pal.hex.join('  ·  ')}</div></div>`;
+  let body='';
+  BOOKMAP.forEach(g=>{body+=`<section class="pd-sec"><h2>${g[0]}</h2>`;g[1].forEach(b=>{const v=bookValue(b[1]);body+=`<div class="pd-block"><h3>${b[0]}</h3><p class="${b[2]==='q'?'pdq':''}">${v?(b[2]==='q'?'“'+esc(v)+'”':esc(v)):'—'}</p></div>`;});body+=`</section>`;});
+  document.getElementById('printRoot').innerHTML=`<table class="pd-table"><thead><tr><th>${header}</th></tr></thead><tbody><tr><td>${body}</td></tr></tbody></table>`;
+}
+function exportPDF(){buildPrintDoc();setTimeout(()=>window.print(),80);}
+function bookText(){let L=['MANUAL DE MARCA — '+getName(),'(borrador del taller de identidad)',''];BOOKMAP.forEach(g=>{L.push('== '+g[0].toUpperCase()+' ==');g[1].forEach(b=>L.push(b[0]+': '+(bookValue(b[1])||'(sin definir)')));L.push('');});L.push('Generado con el Estudio de Marca de Asta Bazar.');return L.join('\n');}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1900);}
+function exportMd(){const b=new Blob([bookText()],{type:'text/markdown;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Manual-de-Marca-Asta-Bazar.md';a.click();toast('Manual descargado ✓');}
+async function copyLink(){const base=location.href.split('#')[0];const url=base+'#'+encodeURIComponent(JSON.stringify({state,custom:customVals,active}));try{await navigator.clipboard.writeText(url);location.hash=encodeURIComponent(JSON.stringify({state,custom:customVals,active}));toast('Enlace copiado ✓');}catch(e){toast('No se pudo copiar');}}
+function resetAll(){if(!confirm('¿Reiniciar todo a la propuesta sugerida?'))return;state={};ALLMODS.forEach(m=>state[m.id]=defState(m));customVals={tono:{t:'',d:''},palette:Object.assign({},PALDEF)};try{localStorage.removeItem('astaBrand4');}catch(e){}renderSection();toast('Reiniciado ✓');}
+syncTabs();renderSection();
+</script>
+</body>
+</html>
